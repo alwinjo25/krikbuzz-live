@@ -11,8 +11,8 @@ import { askMatchQuestion, moderateChatMessage } from "./services/ai";
 import { startSimulator } from "./services/simulator";
 import cors from "cors";
 
-export const prisma=new PrismaClient();
-export const app=express();
+const prisma=new PrismaClient();
+const app=express();
 const allowedOrigins=[
  process.env.FRONTEND_URL,
  "http://localhost:5173",
@@ -150,15 +150,17 @@ app.post("/api/matches/:id/simulate",requireAuth,requireAdmin,async(req,res)=>{
  res.json({status:"running",matchId:match.id,message:"Ball simulator is active"});
 });
 
-export function createServer(){
+function createServer(){
  const server=http.createServer(app);
  initWebSocketHub(server);
  return server;
 }
 
-if(require.main===module){
+if(!process.env.VERCEL&&require.main===module){
  const server=createServer();
  const port=Number(process.env.PORT||4000);
  server.listen(port,"0.0.0.0",()=>console.log(`Krikbuzz Live backend listening on ${port}`));
  startSimulator("demo");
 }
+
+export = app;
