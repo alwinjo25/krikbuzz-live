@@ -1,0 +1,20 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const strict_1 = __importDefault(require("node:assert/strict"));
+const predictions_1 = require("./predictions");
+strict_1.default.equal((0, predictions_1.bucketIndex)("0-5"), 0);
+strict_1.default.equal((0, predictions_1.bucketIndex)("6-10"), 1);
+strict_1.default.equal((0, predictions_1.bucketIndex)("11+"), 2);
+strict_1.default.equal((0, predictions_1.scorePredictionPoints)("0-5", "0-5"), 10);
+strict_1.default.equal((0, predictions_1.scorePredictionPoints)("6-10", "6-10"), 10);
+strict_1.default.equal((0, predictions_1.scorePredictionPoints)("11+", "11+"), 10);
+strict_1.default.equal((0, predictions_1.scorePredictionPoints)("0-5", "6-10"), 3);
+strict_1.default.equal((0, predictions_1.scorePredictionPoints)("6-10", "0-5"), 3);
+strict_1.default.equal((0, predictions_1.scorePredictionPoints)("6-10", "11+"), 3);
+strict_1.default.equal((0, predictions_1.scorePredictionPoints)("11+", "6-10"), 3);
+strict_1.default.equal((0, predictions_1.scorePredictionPoints)("0-5", "11+"), 0);
+strict_1.default.equal((0, predictions_1.scorePredictionPoints)("11+", "0-5"), 0);
+console.log("PASS prediction bucket and scoring unit tests");
