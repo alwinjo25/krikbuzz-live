@@ -1,0 +1,4 @@
+{
+  "name":"krikbuzz-live","private":true,"workspaces":["backend","frontend"],
+  "scripts":{"dev":"npm run dev --workspaces --if-present","build":"npm run build --workspaces --if-present","test":"npm run test --workspaces --if-present"}
+}
